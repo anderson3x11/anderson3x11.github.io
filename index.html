@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=League+Gothic:wdth@75..100&family=JetBrains+Mono:wght@400;500&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=7">
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
   <script src="assets/js/i18n.js"></script>
   <script type="importmap">
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }
@@ -55,7 +55,7 @@
     <div class="row"><span>Thomas C. ✦</span><span>anderson3x11 ✦</span><span>Thomas C. ✦</span><span>anderson3x11 ✦</span><span>Thomas C. ✦</span><span>anderson3x11 ✦</span><span>Thomas C. ✦</span><span>anderson3x11 ✦</span><span>Thomas C. ✦</span><span>anderson3x11 ✦</span><span>Thomas C. ✦</span><span>anderson3x11 ✦</span></div>
   </div>
   <canvas class="trame" aria-hidden="true"></canvas>
-  <img class="still" src="assets/images/star-trame.webp" alt="" aria-hidden="true" width="840" height="1161">
+  <img class="still" src="assets/images/star-trame.webp" alt="" aria-hidden="true" width="760" height="1350">
 
 
   <div aria-hidden="true">
@@ -64,6 +64,7 @@
     <img class="sticker" style="left:23%;bottom:30%;rotate:7deg" src="assets/stickers/sparkletrio.svg" alt="">
     <img class="sticker" style="right:22%;bottom:34%;rotate:-12deg;--r2:5deg" src="assets/stickers/flame.svg" alt="">
   </div>
+  <a class="cue mono" href="#work"><span class="fr">Défiler</span><span class="en">Scroll</span><i aria-hidden="true"></i></a>
 </header>
 
 <main>
@@ -218,7 +219,7 @@
     btn.setAttribute("aria-pressed", String(on));
     if (on && !stop) {
       try {
-        const { start } = await import("./assets/js/hero-trame.js?v=5");
+        const { start } = await import("./assets/js/hero-trame.js?v=6");
         if (on && !stop) stop = start(canvas);
       } catch (e) { on = false; hero.classList.add("anim-off"); btn.setAttribute("aria-pressed", "false"); }
     } else if (!on && stop) { stop(); stop = null; }

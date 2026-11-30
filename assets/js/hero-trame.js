@@ -1,6 +1,6 @@
 // Hero: the chrome star rendered in 3D into a tiny buffer, each cell redrawn as a dot sized by its light
 // (a halftone), over a faint dotted field that thickens behind the name and ripples around the pointer.
-// Loaded only when the animation is on; start(canvas) returns stop().
+// Loaded only when the animation is on; start(canvas) returns stop(). { field: false } draws the star alone.
 import * as THREE from "three";
 
 const phone = matchMedia("(max-width: 860px)").matches;
@@ -20,7 +20,7 @@ function starGeometry() {
   return g;
 }
 
-export function start(canvas) {
+export function start(canvas, { field: withField = true } = {}) {
   const ctx = canvas.getContext("2d");
   // transparent render: alpha tells which cells the star covers
   const gl = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, alpha: true });
@@ -49,7 +49,7 @@ export function start(canvas) {
 
   const star = new THREE.Mesh(starGeometry(), new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.03 }));
   const tilt = new THREE.Group();
-  tilt.rotation.z = -0.22;
+  tilt.rotation.z = -0.12; // a light lean: the tips stay close to the vertical axis under the name
   tilt.add(star);
   scene.add(tilt);
 
@@ -100,7 +100,7 @@ export function start(canvas) {
         // covered cells keep a small dot so the silhouette reads; light makes it grow
         const r = half * Math.min(1, 0.16 + buf[i] * 0.72);
         fg.moveTo(cx + r, cy); fg.arc(cx, cy, r, 0, 6.283);
-      } else {
+      } else if (withField) {
         const a = field(x, y, t);
         if (a > 0.06) { const r = half * a * 0.85; bg.moveTo(cx + r, cy); bg.arc(cx, cy, r, 0, 6.283); }
       }

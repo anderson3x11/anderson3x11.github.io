@@ -51,8 +51,15 @@ nav .r a:not(.pill):hover::after { transform: scaleX(1); }
 @keyframes drift { from { transform: translateX(-8%); } to { transform: translateX(-41.33%); } }
 .hero.anim-off .pattern .row { animation-play-state: paused; } /* the Animation button stops it too */
 .trame { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* the still is one frame of the halftone, same box as the live logo so the dots keep their size */
-.still { position: absolute; left: 50%; top: 50%; width: min(46vw, 560px); height: 86vh; object-fit: contain; transform: translate(-50%, -50%); display: none; }
+/* the still is one full-height frame of the halftone: sized by the hero height like the live camera, so it matches */
+.still { position: absolute; left: 50%; top: 0; height: 100%; width: auto; transform: translateX(-50%); display: none; }
+/* scroll cue: a short line with a dot running down it */
+.cue { position: absolute; left: 50%; bottom: 26px; z-index: 5; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--tint); font-size: 11px; }
+.cue i { position: relative; width: 1px; height: 40px; background: rgba(242, 239, 230, .3); overflow: hidden; }
+.cue i::after { content: ""; position: absolute; left: -1px; top: -12px; width: 3px; height: 12px; border-radius: 2px; background: var(--cream); animation: cue 1.8s cubic-bezier(.6, 0, .3, 1) infinite; }
+@keyframes cue { to { transform: translateY(52px); } }
+.cue:hover { color: var(--cream); }
+.hero.anim-off .cue i::after { animation-play-state: paused; top: 14px; }
 .hero.anim-off .trame { display: none; }
 .hero.anim-off .still { display: block; }
 nav .anim { display: inline-flex; align-items: center; gap: 8px; font: inherit; color: inherit; background: none; border: 1px solid currentColor; border-radius: 99px; padding: 6px 12px; cursor: pointer; }
@@ -190,6 +197,7 @@ pre .c { color: var(--cream-mute); }
 @media (prefers-reduced-motion: reduce) {
   /* The name keeps drifting, just much slower */
   .pattern .row { animation-duration: 180s; }
+  .cue i::after { animation-duration: 4s; }
   .sticker { animation: none; }
   html { scroll-behavior: auto; }
 }
@@ -201,7 +209,6 @@ pre .c { color: var(--cream-mute); }
   .pattern .row { font-size: 10vh; }
   nav { grid-template-columns: auto 1fr; }
   nav .me { display: none; }
-  .still { width: 92vw; height: 66vh; }
   nav .anim span { display: none; }
   nav .anim { padding: 7px 9px; }
   nav .l { gap: 10px; }
