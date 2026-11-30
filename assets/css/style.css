@@ -43,9 +43,13 @@ nav .r a:not(.pill):hover::after { transform: scaleX(1); }
 
 /* Hero */
 .hero { position: relative; height: 100svh; min-height: 560px; background: var(--blue); overflow: hidden; }
-.marquee { position: absolute; left: 0; bottom: -3.5vh; display: flex; white-space: nowrap; font: 46vh/1 var(--display); color: var(--lime); text-transform: uppercase; animation: slide 40s linear infinite; }
-.marquee span { padding-right: .25em; }
-@keyframes slide { to { transform: translateX(-50%); } }
+/* The name as a faint background: tilted rows, each sliding the opposite way of the previous */
+.pattern { position: absolute; left: 50%; top: 50%; width: 260vmax; transform: translate(-50%, -50%) rotate(-18deg); display: flex; flex-direction: column; pointer-events: none; }
+.pattern .row { display: flex; white-space: nowrap; font: 13vh/.86 var(--display); text-transform: uppercase; color: rgba(216, 244, 90, .13); animation: drift 60s linear infinite; }
+.pattern .row:nth-child(even) { animation-direction: reverse; }
+.pattern .row span { padding-right: .35em; }
+@keyframes drift { from { transform: translateX(-8%); } to { transform: translateX(-41.33%); } }
+.hero.anim-off .pattern .row { animation-play-state: paused; } /* the Animation button stops it too */
 .trame { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* the still is one frame of the halftone, same box as the live logo so the dots keep their size */
 .still { position: absolute; left: 50%; top: 50%; width: min(46vw, 560px); height: 86vh; object-fit: contain; transform: translate(-50%, -50%); display: none; }
@@ -185,7 +189,7 @@ pre .c { color: var(--cream-mute); }
 
 @media (prefers-reduced-motion: reduce) {
   /* The name keeps drifting, just much slower */
-  .marquee { animation-duration: 120s; }
+  .pattern .row { animation-duration: 180s; }
   .sticker { animation: none; }
   html { scroll-behavior: auto; }
 }
@@ -194,7 +198,7 @@ pre .c { color: var(--cream-mute); }
   nav { padding: 18px 16px; }
   nav .r a:not(.pill) { display: none; }
   .pill { padding: 10px 16px; }
-  .marquee { font-size: 30vh; bottom: -2vh; }
+  .pattern .row { font-size: 10vh; }
   nav { grid-template-columns: auto 1fr; }
   nav .me { display: none; }
   .still { width: 92vw; height: 66vh; }
